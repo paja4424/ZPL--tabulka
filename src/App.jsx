@@ -5,8 +5,8 @@ export default function App() {
   const [teams, setTeams] = useState(() => {
     const saved = localStorage.getItem('zpl_teams');
     return saved ? JSON.parse(saved) : [
-      { id: 1, name: 'Rookie Pucks', gp: 3, w: 2, l: 1, pts: 6 },
-      { id: 2, name: 'Ice Breakers', gp: 3, w: 1, l: 2, pts: 3 }
+      { id: 1, name: 'Tým 1', gp: 0, w: 0, l: 0, pts: 0 },
+      { id: 2, name: 'Tým 2', gp: 0, w: 0, l: 0, pts: 0 }
     ];
   });
 
@@ -58,19 +58,19 @@ export default function App() {
   const sortedTeams = [...teams].sort((a, b) => b.pts - a.pts || b.w - a.w);
 
   return (
-    <div className="zpl-wrapper">
+    <div className="nhpl-wrapper">
       <div className="glow-bg"></div>
       
-      <header className="zpl-header">
+      <header className="nhpl-header">
         <span className="league-badge">ZAČÁTEČNICKÁ PUCK LIGA</span>
         <h1>ZPL LIGA</h1>
         <p className="subtitle">Aktuální pořadí a statistiky týmů</p>
       </header>
 
-      <main className="zpl-container">
+      <main className="nhpl-container">
         <div className="glass-card">
           <div className="table-responsive">
-            <table className="zpl-table">
+            <table className="nhpl-table">
               <thead>
                 <tr>
                   <th>Poř.</th>
@@ -165,7 +165,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="zpl-footer">
+      <footer className="nhpl-footer">
         <a
           href="https://instagram.com"
           target="_blank"
