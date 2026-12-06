@@ -3,10 +3,10 @@ import './App.css';
 
 export default function App() {
   const [teams, setTeams] = useState(() => {
-    const saved = localStorage.getItem('nhpl_teams');
+    const saved = localStorage.getItem('zpl_teams');
     return saved ? JSON.parse(saved) : [
-      { id: 1, name: 'HC Ledoví Draci', gp: 4, w: 3, l: 1, pts: 9 },
-      { id: 2, name: 'Puck Masters', gp: 4, w: 2, l: 2, pts: 6 }
+      { id: 1, name: 'Rookie Pucks', gp: 3, w: 2, l: 1, pts: 6 },
+      { id: 2, name: 'Ice Breakers', gp: 3, w: 1, l: 2, pts: 3 }
     ];
   });
 
@@ -15,7 +15,7 @@ export default function App() {
   const [newTeamName, setNewTeamName] = useState('');
 
   useEffect(() => {
-    localStorage.setItem('nhpl_teams', JSON.stringify(teams));
+    localStorage.setItem('zpl_teams', JSON.stringify(teams));
   }, [teams]);
 
   const handleLogin = (e) => {
@@ -58,19 +58,19 @@ export default function App() {
   const sortedTeams = [...teams].sort((a, b) => b.pts - a.pts || b.w - a.w);
 
   return (
-    <div className="nhpl-wrapper">
+    <div className="zpl-wrapper">
       <div className="glow-bg"></div>
       
-      <header className="nhpl-header">
-        <span className="league-badge">OFICIÁLNÍ TABULKA</span>
-        <h1>NHPL LIGA</h1>
+      <header className="zpl-header">
+        <span className="league-badge">ZAČÁTEČNICKÁ PUCK LIGA</span>
+        <h1>ZPL LIGA</h1>
         <p className="subtitle">Aktuální pořadí a statistiky týmů</p>
       </header>
 
-      <main className="nhpl-container">
+      <main className="zpl-container">
         <div className="glass-card">
           <div className="table-responsive">
-            <table className="nhpl-table">
+            <table className="zpl-table">
               <thead>
                 <tr>
                   <th>Poř.</th>
@@ -165,7 +165,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="nhpl-footer">
+      <footer className="zpl-footer">
         <a
           href="https://instagram.com"
           target="_blank"
